@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}التسجيل والتحديث MedChain G2-P6{% endblock %}
+{% block page_title %}التسجيل والتحديث{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+  <div>
+    <h1 class="page-heading">التسجيل والتحديث</h1>
+    <p class="page-subheading">إضافة سجل طبي مصطنع بالإصدار الأول v1 أو اعتماد إصدار جديد على السلسلة</p>
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>بيانات السجل تحفظ Off-chain وتسجل بصمتها On-chain</h2>
+      <p class="card-subtitle">تقبل معاملات الكتابة من الحساب المخول <code>HOSP_AUTH_01</code> فقط</p>
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="recordId">معرّف السجل غير دال على شخص حقيقي</label>
+      <input id="recordId" type="text" list="recordIdList" value="REC-001" placeholder="REC-001" />
+    </div>
+    <div class="field">
+      <label for="diagnosis">التشخيص التجريبي</label>
+      <input id="diagnosis" type="text" value="فحص دوري تجريبي سليم" />
+    </div>
+    <div class="field">
+      <label for="prescription">الوصفة التجريبية</label>
+      <input id="prescription" type="text" value="فيتامين د بيانات مصطنعة" />
+    </div>
+    <div class="field">
+      <label for="notes">ملاحظات</label>
+      <input id="notes" type="text" value="سجل اختبار للعرض العملي" />
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="registerBtn" class="btn btn-primary">تسجيل سجل جديد v1</button>
+    <button id="updateBtn" class="btn btn-outline">اعتماد إصدار جديد</button>
+  </div>
+
+  <div id="txResult" class="result-box hidden"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/records.js') }}"></script>
+{% endblock %}

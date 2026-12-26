@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول MedChain G2-P6</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}" />
+</head>
+<body class="login-body">
+  <main class="login-wrap">
+    <section class="login-card">
+      <div class="login-brand">
+        {% include "partials/_logo.html" %}
+        <div>
+          <h1>MedChain</h1>
+          <p>نظام سلامة السجلات الصحية فريق G2-P6</p>
+        </div>
+      </div>
+
+      {% if error %}
+      <div class="result-box box-err login-error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('auth.login_page') }}" class="login-form">
+        <div class="field">
+          <label for="actor_id">معرّف الحساب</label>
+          <input id="actor_id" name="actor_id" type="text" placeholder="HOSP_AUTH_01" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">دخول إلى لوحة التحكم</button>
+      </form>
+
+      <div class="login-divider"><span>دخول سريع للحسابات التجريبية</span></div>
+
+      <div class="quick-accounts">
+        {% for actor in actors %}
+        <form method="post" action="{{ url_for('auth.login_page') }}">
+          <input type="hidden" name="actor_id" value="{{ actor.actor_id }}" />
+          <button type="submit" class="account-btn">
+            <div class="account-info">
+              <strong class="mono">{{ actor.actor_id }}</strong>
+              <span>{{ actor.role_label }}</span>
+            </div>
+            {% if actor.can_write_chain and actor.can_read_offchain %}
+            <span class="perm-pill perm-full">كتابة وقراءة</span>
+            {% elif actor.can_read_offchain %}
+            <span class="perm-pill perm-read">قراءة فقط</span>
+            {% else %}
+            <span class="perm-pill perm-none">بلا صلاحيات</span>
+            {% endif %}
+          </button>
+        </form>
+        {% endfor %}
+      </div>
+
+      <p class="login-note">نموذج تعليمي محلي يستخدم حسابات تجريبية فقط دون بيانات حقيقية أو كلمات مرور إنتاجية</p>
+    </section>
+  </main>
+</body>
+</html>

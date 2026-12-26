@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}مستكشف السلسلة MedChain G2-P6{% endblock %}
+{% block page_title %}مستكشف السلسلة{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+  <div>
+    <h1 class="page-heading">مستكشف سلسلة الكتل</h1>
+    <p class="page-subheading">مراجعة الكتل المترابطة عبر <code>previous_hash</code> و<code>block_hash</code> والتحقق من سلامتها</p>
+  </div>
+  <div class="actions-inline">
+    <button id="validateChainBtn" type="button" class="btn btn-primary">فحص السلسلة</button>
+    <button id="tamperChainBtn" type="button" class="btn btn-danger-outline">محاكاة عبث T9</button>
+  </div>
+</div>
+
+<div id="chainValidationMsg" class="result-box flush-top hidden" role="status"></div>
+
+<section class="card">
+  <div class="card-header compact">
+    <div>
+      <h2>الكتل المسجلة</h2>
+      <p class="card-subtitle">تبدأ السلسلة بكتلة التكوين #0 وتضاف كل معاملة معتمدة ككتلة مرتبطة بما قبلها</p>
+    </div>
+  </div>
+  <div id="chainContainer" class="chain-grid"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/explorer.js') }}"></script>
+{% endblock %}

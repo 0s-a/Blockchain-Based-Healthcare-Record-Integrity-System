@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}سجل الإصدارات MedChain G2-P6{% endblock %}
+{% block page_title %}سجل الإصدارات{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+  <div>
+    <h1 class="page-heading">سجل الإصدارات والقراءة</h1>
+    <p class="page-subheading">استعراض تاريخ النسخ المعتمدة دون محو السابق وفحص صلاحية قراءة المحتوى من المخزن المحلي</p>
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>تاريخ نسخ السجل</h2>
+      <p class="card-subtitle">تفرض صلاحية القراءة داخل <code>offchain_store.py</code> حسب الحساب النشط T7</p>
+    </div>
+    <div class="inline-form">
+      <input id="historyRecordId" type="text" list="recordIdList" value="REC-001" placeholder="معرّف السجل" />
+      <button id="loadHistoryBtn" class="btn btn-primary">عرض</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>الإصدار</th>
+          <th>الكتلة</th>
+          <th>الجهة المعتمدة</th>
+          <th>البصمة SHA-256</th>
+          <th>الوقت</th>
+          <th>المحتوى</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        <tr><td colspan="6" class="empty-cell">لا توجد إصدارات معروضة</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="readResult" class="result-box hidden"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/history.js') }}"></script>
+{% endblock %}

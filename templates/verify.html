@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}التحقق والعبث MedChain G2-P6{% endblock %}
+{% block page_title %}التحقق والعبث{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+  <div>
+    <h1 class="page-heading">التحقق من السلامة</h1>
+    <p class="page-subheading">مقارنة البصمة المحلية SHA-256 مع البصمة المسجلة على السلسلة لنفس رقم الإصدار</p>
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>فحص مطابقة البصمة استعلام قراءة</h2>
+      <p class="card-subtitle">يدعم حالات المطابقة T1 وكشف العبث T2 واختلاف الإصدار T5 والمعرّف غير المسجل T6</p>
+    </div>
+  </div>
+
+  <div class="form-grid cols-3">
+    <div class="field">
+      <label for="verifyRecordId">معرّف السجل</label>
+      <input id="verifyRecordId" type="text" list="recordIdList" value="REC-001" />
+    </div>
+    <div class="field">
+      <label for="localVersion">الإصدار المحلي Off-chain</label>
+      <input id="localVersion" type="number" min="1" value="1" />
+    </div>
+    <div class="field">
+      <label for="onchainVersion">الإصدار المسجل On-chain</label>
+      <input id="onchainVersion" type="number" min="1" value="1" />
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="verifyBtn" class="btn btn-primary">تحقق من المطابقة</button>
+    <button id="tamperLocalBtn" class="btn btn-danger-outline">محاكاة تعديل محلي T2</button>
+  </div>
+
+  <div id="verifyResult" class="result-box hidden"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/verify.js') }}"></script>
+{% endblock %}
